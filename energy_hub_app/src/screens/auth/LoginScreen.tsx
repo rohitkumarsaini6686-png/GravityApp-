@@ -11,7 +11,7 @@ import { AppButton } from '../../components/AppButton';
 import { isValidIndianMobile, normalizeIndianMobileInput, PhoneNumberInput } from '../../components/PhoneNumberInput';
 import { ErrorMessage } from '../../components/ErrorMessage';
 import { LoadingOverlay } from '../../components/LoadingOverlay';
-import { DEMO_MODE_ENABLED } from '../../../../shared/api-config';
+import { DEMO_MODE_ENABLED } from '../../config/demoBuild';
 
 interface LoginScreenProps {
   navigation: any;
@@ -52,7 +52,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
         navigation.navigate('Otp', {
           mobile: normalizedMobile,
           purpose: 'login',
-          ...(DEMO_MODE_ENABLED && response.data?.devOtp ? { devOtp: response.data.devOtp } : {}),
+          ...(response.data?.devOtp ? { devOtp: String(response.data.devOtp) } : {}),
         });
       } else {
         setError(response.message || 'Failed to send OTP');
